@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'java-prometheus-demo'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['app:8080']
+    # Docker Compose'da service name kullanıyoruz.
+    # Standalone çalışıyorsa: targets: ['host.docker.internal:8080']
+    # ya da targets: ['localhost:8080'] (Prometheus host üzerindeyse)
